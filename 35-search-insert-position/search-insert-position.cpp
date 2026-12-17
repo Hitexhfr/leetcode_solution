@@ -11,6 +11,6 @@ public:
             else start = mid + 1;
           mid = start + (end-start)/2;  
         }
-       return mid; 
+       return start; 
     }
 };
