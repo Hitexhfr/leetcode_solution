@@ -1,0 +1,56 @@
+class MyCircularQueue {                                 
+    vector <int> v;
+    int front, count, capacity;
+public:
+    MyCircularQueue(int k) {
+        v.resize(k);
+        front = 0;
+        count = 0;
+        capacity = k;
+    }
+    
+    bool enQueue(int value) {
+        if(isFull()) return false;
+        int rear = (front + count)%capacity;
+        v[rear] = value;
+        count++;
+        return true;
+    }
+    
+    bool deQueue() {
+        if(isEmpty()) return false;
+        front = (front+1)%capacity;
+        count--;
+        return true;
+    }
+    
+    int Front() {
+        if(isEmpty()) return -1;
+        return v[front];
+    }
+    
+    int Rear() {
+        if(isEmpty()) return -1;
+        int rear = (count+front-1)%capacity;
+        return v[rear];
+    }
+    
+    bool isEmpty() {
+        return count == 0;
+    }
+    
+    bool isFull() {
+        return count == capacity;
+    }
+};
+
+/**
+ * Your MyCircularQueue object will be instantiated and called as such:
+ * MyCircularQueue* obj = new MyCircularQueue(k);
+ * bool param_1 = obj->enQueue(value);
+ * bool param_2 = obj->deQueue();
+ * int param_3 = obj->Front();
+ * int param_4 = obj->Rear();
+ * bool param_5 = obj->isEmpty();
+ * bool param_6 = obj->isFull();
+ */
